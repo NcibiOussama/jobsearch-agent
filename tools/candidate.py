@@ -18,6 +18,15 @@ FILE = DIR / "keywords.json"
 
 # Titles a role must match: back end, full stack, DevSecOps / application security (the defaults).
 DEFAULT_KW = {
+    # "tech" (software, IT, security, data) or another sector ("pharmacy", "healthcare", "finance"...): outside tech,
+    # the tools made for software jobs (company boards, developer job sites, Hacker News) switch themselves off.
+    "sector": "tech",
+    # Words a LinkedIn/Indeed search adds to the search terms ("php developer"); empty outside tech when the terms are
+    # already job titles ("pharmacist", "pharmacien d'officine").
+    "roleWords": ["developer", "engineer"],
+    "frRoleWords": ["développeur", "ingénieur", "developer", "engineer"],
+    # Titles kept even when they hold a generic "drop" word (e.g. "pharmacy manager" when managers are welcome).
+    "keepWords": [],
     "titleWords": [
         r"back.?end", r"full.?stack", r"software (engineer|developer|development)", r"sde", r"php", r"laravel", r"symfony",
         r"java", r"spring( boot)?", r"j2ee", r"python", r"django", r"fastapi", r"flask", r"angular", r"vue(\.?js)?",
@@ -65,17 +74,21 @@ DEFAULT_KW = {
                       "rails", "android", "ios engineer", "ios developer", "swift", "react native", "soc analyst"],
 }
 
-# Never the role, whoever the candidate is: seniority, contracts, and jobs that are not software engineering.
+# Never the role, whoever the candidate is: seniority, internships and short contracts (keepWords can save a title).
 GENERIC_AVOID = [
     r"senior", r"sr", r"staff", r"lead", r"leader", r"principal", r"head of", r"manager", r"director", r"architect",
     r"intern", r"interns", r"internship", r"working student", r"werkstudent", r"student", r"trainee", r"traineeship",
     r"junior", r"jr", r"graduates?", r"new grad", r"early career", r"volunteer", r"stage", r"stagiaire", r"alternance",
     r"alternant", r"apprenti\w*", r"contract", r"contractor", r"freelance", r"ftc", r"fixed.term", r"temporary",
+    r"nationals only",
+]
+# Tech profiles only: roles next to software engineering that are not it.
+TECH_AVOID = [
     r"data scien\w*", r"machine learning", r"ml", r"qa", r"quality assurance", r"test (engineer|automation|analyst)",
     r"testing engineer", r"in test", r"sdet", r"tester", r"site reliability", r"embedded", r"firmware",
     r"support engineer", r"technical support", r"it support", r"support specialist", r"application support", r"sales",
     r"solutions engineer", r"forward deployed", r"devrel", r"developer relations", r"advocate", r"recruit\w*",
-    r"designer", r"analyst", r"business developer", r"vp", r"cto", r"chief", r"nationals only",
+    r"designer", r"analyst", r"business developer", r"vp", r"cto", r"chief",
 ]
 
 
@@ -85,9 +98,14 @@ def _load():
     except Exception:
         raw = {}
     kw = json.loads(json.dumps(DEFAULT_KW))
-    for k, v in (raw if isinstance(raw, dict) else {}).items():
-        if k in kw and isinstance(v, type(kw[k])) and v:
+    raw = raw if isinstance(raw, dict) else {}
+    # A profile from outside tech must not inherit the tech defaults: only its own lists count.
+    if str(raw.get("sector") or "tech").strip().lower() != "tech":
+        kw = {k: ([] if isinstance(v, list) else {} if isinstance(v, dict) else v) for k, v in kw.items()}
+    for k, v in raw.items():
+        if k in kw and isinstance(v, type(kw[k])) and (v or k in ("roleWords", "frRoleWords", "keepWords")):
             kw[k] = v
+    kw["sector"] = str(kw.get("sector") or "tech").strip().lower() or "tech"
     return kw
 
 
@@ -114,6 +132,39 @@ def words(fragments, label, tail=r"\b"):
 
 def lang_patterns(d, label):
     return {k: v for k, v in d.items() if _ok([v], label)}
+
+
+def is_tech():
+    return KW["sector"] == "tech"
+
+
+class TitleFilter:
+    """Drops a title on a generic or candidate "avoid" word, unless a keepWords pattern names it (same .search API as
+    a compiled regex, so the tools use it like one)."""
+
+    def __init__(self):
+        generic = GENERIC_AVOID + (TECH_AVOID if is_tech() else [])
+        raw = _ok(KW["avoidRaw"], "avoidRaw")
+        self.bad = re.compile(words(generic + KW["avoidWords"], "avoid").pattern + ("|" + "|".join(raw) if raw else ""), re.I)
+        self.keep = words(KW["keepWords"], "keep") if KW["keepWords"] else None
+
+    def search(self, title):
+        if self.keep and self.keep.search(title):
+            return None
+        return self.bad.search(title)
+
+
+def skip_if_not_tech(tool):
+    """The tools made for software jobs stop here for another sector (the run log notes them as off)."""
+    if not is_tech():
+        print(f"OFF: {tool} reads software job sources only, and this profile's sector is {KW['sector']!r}. "
+              "Mark it \"off\" in the run log with the note \"not a tech profile\".")
+        sys.exit(0)
+
+
+def query(terms, roles):
+    """(terms) (roles) for LinkedIn/Indeed: "php developer"; just (terms) when there are no role words."""
+    return or_query(terms) + (" " + or_query(roles) if roles else "")
 
 
 def or_query(terms):

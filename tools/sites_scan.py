@@ -109,6 +109,7 @@ def scan_site(group, site):
 
 
 def main():
+    candidate.skip_if_not_tech("The job-site scan (data/sites.json: software job sites)")
     if not settings.tool_on("sitesScan"):
         print("Job sites are switched off in Settings.")
         return

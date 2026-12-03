@@ -159,6 +159,34 @@ VISA FLOOR` (Germany or the Netherlands) adds the gap "Salary under the visa min
 "Relocation package" are only read from sentences that do not refuse them ("we do not offer visa sponsorship" gives
 the WARNING, never "Visa sponsorship").
 
+## 4b. A profile outside tech (pharmacy, healthcare, finance, teaching...)
+
+`tools/profile/keywords.json` says the candidate's `"sector"`. When it is not `"tech"`, these rules replace the
+software-specific ones everywhere in this file:
+- Sources: the company-board scan (and the Workable prefetch), the job-site scan and Hacker News print `OFF: ... not
+  a tech profile`: mark them `{"status": "off", "note": "not a tech profile"}`. JobSpy (LinkedIn, Indeed, Bayt), JobsPipe
+  and web search carry the run.
+- Web search does the work the company boards do for developers: at least 20 WebSearch queries instead of 12, at
+  least 12 of them for the regions the candidate put first. Search the sector's own job sites and the big employers
+  of that profession in each region on (WANTS.md "Where to look" names them when the candidate or the setup run
+  found them; otherwise find them: national job boards, the hospital and health-ministry careers pages, the large
+  chains and groups of the sector, the professional bodies' job boards), plus LinkedIn and Indeed through
+  `site:` searches. When you find a good employer's careers page, name it in the run log note
+  (`New source: <url>`).
+- Employer: an employer hiring for itself, named in the posting (a pharmacy, a hospital, a clinic, a laboratory, a
+  company of the sector, a public body). No staffing or recruitment agencies, no "Confidential" employers.
+- Role and match: replace "stack" by the profession's qualifications and skills in SKILLS.md. Strong = the role is
+  the candidate's profession at their level and most required qualifications and skills are Core or Solid; Good =
+  one or two gaps. Their main-language rule becomes the WANTS.md role rule.
+- Regulated professions (pharmacist, doctor, nurse, dentist, physiotherapist, lawyer, accountant, teacher...): a role
+  abroad usually needs the diploma recognised and a licence to practise there (for example registration with the
+  GPhC in the UK, the Ordre des pharmaciens in France, the DHA, DOH or MOH licence in the UAE, the SCFHS in Saudi
+  Arabia, the QCHP in Qatar). Never hide it: put the gap "Licence to practise in <country>: <body>, needed before
+  starting" on every such role, and in "know" one line on how long it usually takes when you know it. Prefer the
+  roles that say they support the licensing or recruit from abroad (mark them "rare" only when the posting says so).
+  Drop roles that need a licence the candidate cannot get (citizenship-only registers, nationals only).
+- The tailored CV follows the same rules: only what SKILLS.md allows, the same entries, one page.
+
 ## 5. Time-sensitive and rare jobs come first
 
 - Fresh: posted in the last 3 days (with one run a day, everything posted since yesterday's run must be read). Closing: a stated deadline within 7 days. Read these first; when the

@@ -51,8 +51,7 @@ TITLE_OK = candidate.words(candidate.KW["titleWords"], "title", tail="")
 # No mobile: Flutter, native iOS/Android and React Native titles are dropped. Whole words only: the old
 # substring match dropped "Internal Tools" (intern), "Trust & Safety" (rust), "Scalable" (scala), "Vector" and
 # "Connector" (cto), "Headless" (head), "Latest" (test) and "Go-To-Market" (go).
-TITLE_BAD = re.compile(candidate.words(candidate.GENERIC_AVOID + candidate.KW["avoidWords"], "avoid").pattern
-                       + ("|" + "|".join(candidate._ok(candidate.KW["avoidRaw"], "avoidRaw")) if candidate.KW["avoidRaw"] else ""), re.I)
+TITLE_BAD = candidate.TitleFilter()
 # Words in a posting that make it rare or urgent for a candidate who needs a visa. They are looked for in the text
 # with every NO_VISA phrase removed, so "we do not offer visa sponsorship" is never read as "Visa sponsorship".
 SIGNALS = [
@@ -519,6 +518,7 @@ def stack_line(text):
 
 
 def scan(out_path=None, show_all=False, max_age=30, only=(), skip=()):
+    candidate.skip_if_not_tech("The company-board scan")
     """Prints only what Claude still has to judge: roles NEW since the last scan (older ones were judged
     then), in a region switched on, posted within `max_age` days or undated. Tokens therefore follow the
     number of new postings, not the number of companies. --all prints every role that passes the filters.
@@ -741,6 +741,7 @@ def hn_posts(days=None):
 
 
 def hn(days=None):
+    candidate.skip_if_not_tech("Hacker News")
     if not settings.tool_on("hackerNews"):
         print("Hacker News is switched off in Settings.")
         return

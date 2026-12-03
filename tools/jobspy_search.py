@@ -33,9 +33,9 @@ import candidate  # noqa: E402
 
 # Every language, framework and role the candidate can be hired for (Profile > Keywords > search terms).
 STACK = candidate.or_query(candidate.KW["searchTerms"])
-EN = STACK + " (developer OR engineer)"
-FR = candidate.or_query(candidate.KW["frTerms"]) + " (développeur OR ingénieur OR developer OR engineer)"
-VISA = STACK + ' (developer OR engineer) ("visa sponsorship" OR relocation)'
+EN = candidate.query(candidate.KW["searchTerms"], candidate.KW["roleWords"])
+FR = candidate.query(candidate.KW["frTerms"] or candidate.KW["searchTerms"], candidate.KW["frRoleWords"])
+VISA = EN + ' ("visa sponsorship" OR relocation)'
 
 # (region, place, Indeed country or None, terms). Searched in this order: Tunisia and Europe first (his priority, and
 # LinkedIn refuses the later searches: it lets about 13 through), then remote, Gulf and world (Strong matches only).

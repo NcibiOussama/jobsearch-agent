@@ -2,6 +2,10 @@
 
 The daily job search behind [jobFoussama](https://jobfoussama.vercel.app): code only, no personal data.
 
+It works for any profession: software profiles use every source; for another sector (pharmacy, healthcare,
+finance...) the sources made for software jobs switch themselves off and LinkedIn, Indeed, JobsPipe and web searches
+on the sector's own job sites and employers carry the search (SEARCH.md section 4b).
+
 Each user of the board runs it from their own Claude account, as a scheduled routine on a fork of this repository.
 The routine follows [SEARCH.md](SEARCH.md). Everything it needs about the user (profile, CV, skills, settings, the
 board's offers) comes from the board through the robot API, with that user's robot key; everything it finds (offers,
