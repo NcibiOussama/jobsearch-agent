@@ -42,10 +42,24 @@ NOT_TITLES = ["senior", "sr.", "staff engineer", "staff software", "tech lead", 
               "solutions engineer", "forward deployed"] + candidate.KW["jobspipeAvoid"]
 
 
+_KEY = []
+
+
+def board_key():
+    """The user's own JobsPipe key, saved on the board during onboarding (needs ROBOT_KEY)."""
+    if not _KEY:
+        try:
+            from db import call as board  # noqa: E402
+            _KEY.append(board("GET", "/secrets").get("jobspipeKey") or "")
+        except BaseException:
+            _KEY.append("")
+    return _KEY[0]
+
+
 def call(path, body=None):
-    key = os.environ.get("JOBSPIPE_KEY", "")
+    key = os.environ.get("JOBSPIPE_KEY", "") or board_key()
     if not key:
-        sys.exit("JOBSPIPE_KEY is not set.")
+        sys.exit("No JobsPipe key: none in JOBSPIPE_KEY and none saved on the board (onboarding).")
     data = json.dumps(body).encode() if body is not None else None
     req = urllib.request.Request(API + path, data=data, method="POST" if body is not None else "GET",
                                  headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "job-search-robot"})

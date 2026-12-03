@@ -1,0 +1,151 @@
+%==============================================================
+%  Resume template (jobsearch-agent): copy it, fill every <<...>>, keep one page
+%  Compile with pdfLaTeX (VS Code: LaTeX Workshop -> pdfLaTeX x2)
+%
+%  ATS rules applied:
+%   - single column, linear reading order
+%     (title + dates / context / bullets / technologies)
+%   - no floating labels in the margin
+%   - hyphenation disabled (no "orches-tration")
+%   - extractable text (glyphtounicode), no icons
+%==============================================================
+\documentclass[a4paper,10pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=1.0]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{graphicx}
+\graphicspath{{./}{../}}  % tailored CVs in cv/tailored/ find photo.jpg one level up
+\usepackage{needspace}
+\usepackage{microtype}
+\usepackage[bookmarks=false,pdftitle={Resume - <<FULL NAME>>},pdfauthor={<<FULL NAME>>},pdfsubject={Resume},pdfkeywords={<<main skills>>}]{hyperref}
+\usepackage[a4paper,top=1.0cm,bottom=1.0cm,left=1.4cm,right=1.4cm]{geometry}
+
+%------------------- text extraction (ATS) -------------------
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\tolerance=2000
+\emergencystretch=3em
+
+%------------------------- colours ---------------------------
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{slate}{HTML}{6A6A72}
+\definecolor{rule}{HTML}{111111}
+\definecolor{accent}{HTML}{1B2A4A}
+
+\color{ink}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+
+%------------------------- section titles --------------------
+\titleformat{\section}
+  {\large\bfseries\color{ink}}{}{0pt}{\MakeUppercase}
+  [\vspace{2pt}{\color{rule}\titlerule[1pt]}]
+\titlespacing*{\section}{0pt}{4pt}{3pt}
+\raggedbottom
+\let\origsection\section
+\renewcommand{\section}[1]{\needspace{3\baselineskip}\origsection{#1}}
+
+%------------------------- lists -----------------------------
+\setlist[itemize]{leftmargin=1.25em,itemsep=0.5pt,topsep=1pt,parsep=0pt,
+  label=\textcolor{accent}{\textbullet}}
+
+%------------------------- helpers ---------------------------
+\newcommand{\roundphoto}[2]{\tikz{\clip[rounded corners=6pt]
+  (0,0) rectangle (#1,#1); \node[anchor=south west,inner sep=0]
+  at (0,0){\includegraphics[width=#1,height=#1]{#2}};}}
+
+% Linear entry: {title}{dates}{context}{body}  (dates follow the company: safe reading order)
+\newcommand{\entry}[4]{%
+  \par\needspace{5\baselineskip}%
+  \noindent{\bfseries #1}\par
+  \noindent{\color{slate}#3 \textbar{} }{\color{accent}\bfseries #2}\par
+  #4\par\vspace{4pt}}
+
+% Project: {title}{dates}{body}
+\newcommand{\project}[3]{%
+  \par\needspace{4\baselineskip}%
+  \noindent{\bfseries #1}{\color{slate}\ \textbar{} }{\color{accent}\bfseries\mbox{#2}}\par
+  #3\par\vspace{4pt}}
+
+% Education: {degree}{dates}{school}
+\newcommand{\edu}[3]{%
+  \par\noindent{\bfseries #1}\par
+  \noindent{\color{slate}#3 \textbar{} }{\color{accent}\bfseries\mbox{#2}}\par\vspace{2pt}}
+
+% Technologies line
+\newcommand{\tech}[1]{{\footnotesize\color{slate}\textit{Technologies: #1}}}
+
+% Skills: {category}{items}  (one line "Category: ...")
+\newcommand{\skill}[2]{%
+  \par\noindent{\bfseries\color{accent}#1:} #2\par\vspace{2pt}}
+
+\begin{document}
+\fontsize{9.5}{11.5}\selectfont\raggedright
+
+%=================== HEADER ===================
+% With a photo (tools/profile/photo.jpg): keep the two minipages. Without a photo: delete the first minipage and the
+% \hspace, and give the second minipage the full width (\linewidth).
+\begin{minipage}[c]{2.6cm}
+  \roundphoto{2.4cm}{photo.jpg}
+\end{minipage}%
+\hspace{6mm}%
+\begin{minipage}[c]{\dimexpr\linewidth-3.5cm\relax}
+  {\fontsize{25}{27}\selectfont\bfseries <<FULL NAME IN CAPITALS>>}\\[4pt]
+  {\large\color{accent}\bfseries <<Title, e.g. Backend Software Engineer>>}\\[2pt]
+  {\color{slate}<<Focus 1>> \textperiodcentered{} <<Focus 2>> \textperiodcentered{} <<Focus 3>>}\\[8pt]
+  <<phone>> \textbar{} \href{mailto:<<email>>}{<<email>>} \textbar{} <<City, Country>>\\[3pt]
+  \href{<<https://www.linkedin.com/in/...>>}{<<linkedin.com/in/...>>}
+\end{minipage}
+
+\vspace{5pt}{\color{rule}\hrule height 1.4pt}\vspace{2pt}
+
+%=================== PROFILE ===================
+\section{Profile}
+<<Two or three lines: who they are, years of experience as their CV supports it, their strongest skills.>>
+
+%=================== EXPERIENCE ===================
+\section{Professional Experience}
+
+% One \entry per job, newest first: {title}{dates}{company, city, country}{bullets + \tech line}
+\entry{<<Job title>>}{<<Mon YYYY -- Present>>}{<<Company, City, Country>>}{%
+  \begin{itemize}
+    \item <<What they built or did, with a result or a number when the CV gives one.>>
+    \item <<...>>
+  \end{itemize}
+  \tech{<<Technologies used in this job, comma separated>>}
+}
+
+%=================== PROJECTS ===================
+% Keep this section only when the CV has projects. One \project per project: {name -- short description}{dates}{bullets}
+\section{Projects}
+
+\project{<<Project -- what it is>>}{<<Mon YYYY -- Mon YYYY>>}{%
+  \begin{itemize}
+    \item <<...>>
+  \end{itemize}
+  \tech{<<...>>}
+}
+
+%=================== EDUCATION ===================
+\section{Education}
+\edu{<<Degree>>}{<<YYYY -- YYYY>>}{<<School>>}
+
+%=================== SKILLS ===================
+\section{Technical Skills}
+\skill{<<Category>>}{<<items>>}
+\skill{<<Category>>}{<<items>>}
+
+%=================== LANGUAGES ===================
+\section{Languages}
+\skill{Languages}{<<Language (Level), ...>>}
+
+\end{document}

@@ -9,7 +9,9 @@ tailored CVs, the run log) goes back there. Nothing a run produces is committed.
 
 | Path | What |
 |---|---|
-| `SEARCH.md` | The routine's instructions |
+| `SEARCH.md` | The routine's instructions (the daily search) |
+| `SETUP.md` | The first run after onboarding: builds the user's profile from their uploaded CV |
+| `templates/cv_template.tex` | The one-page LaTeX CV the setup run fills in |
 | `tools/db.py` | The board's robot API: plan, pull (writes `tools/profile/` and the working files), save, push |
 | `tools/candidate.py` | The user's search keywords (Profile > Keywords), turned into every tool's title filters and queries |
 | `tools/cv.py` | Compiles a tailored CV (tectonic or pdflatex) and uploads it to the board |

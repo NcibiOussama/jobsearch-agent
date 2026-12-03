@@ -16,6 +16,8 @@ usage:
                                      listed has been judged. Safe to repeat.
   python3 tools/db.py push           end of a run: save --seen, then marks the run log "done"
   python3 tools/db.py settings       prints his settings (regions, tools and sites on/off, search rules)
+  python3 tools/db.py setup-pull     the setup run (SETUP.md): the user's own words and their uploaded CV -> tools/profile/
+  python3 tools/db.py setup-done [--failed <why>]   the setup run is over: the board checks the profile is complete
   python3 tools/db.py profile        writes the candidate's profile to tools/profile/ (pull also does it) and says
                                      what is missing for a search
   python3 tools/db.py profile-push <file.json>   saves a profile (or part of one) from a JSON file
@@ -125,6 +127,16 @@ def pull_profile():
         (PROFILE_DIR / f"photo.{kind}").write_bytes(base64.b64decode(photo.split(",", 1)[1]))
     write_json(PROFILE_DIR / "keywords.json", p.get("keywords") or {})
     return p.get("gaps") or []
+
+
+def setup_pull():
+    """The setup run (SETUP.md): what the user typed in onboarding (tools/profile/ABOUT.md, WANTS.md) and their CV."""
+    pull_profile()
+    r = call("GET", "/cvsource")
+    pdf = PROFILE_DIR / "source_cv.pdf"
+    pdf.write_bytes(base64.b64decode(r.get("pdf") or ""))
+    print(f"setup inputs -> tools/profile/ABOUT.md, tools/profile/WANTS.md (their own words), {pdf.relative_to(ROOT)} "
+          f"({pdf.stat().st_size // 1024} KB, uploaded as {r.get('name')!r})" + (", photo" if list(PROFILE_DIR.glob('photo.*')) else ""))
 
 
 def plan():
@@ -336,6 +348,12 @@ if __name__ == "__main__":
         inputs()
     elif a[:1] == ["prefetch-push"] and len(a) == 3:
         prefetch_push(a[1], a[2])
+    elif a == ["setup-pull"]:
+        setup_pull()
+    elif a[:1] == ["setup-done"]:
+        failed = a[1:2] == ["--failed"]
+        r = call("POST", "/setup", {"status": "failed", "error": " ".join(a[2:])[:300]} if failed else {"status": "done"})
+        print("setup reported as failed" if failed else ("SETUP DONE: the board opens the next step." if r.get("saved") else f"NOT DONE: the profile still lacks {', '.join(r.get('gaps') or [])}: fill it and run setup-done again."))
     elif a == ["users"]:
         print(" ".join(u["id"] for u in call("GET", "/users").get("items", [])))
     elif a == ["profile"]:
