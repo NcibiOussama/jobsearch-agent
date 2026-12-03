@@ -1,0 +1,214 @@
+[
+  {
+    "group": "europe",
+    "sites": [
+      {
+        "name": "Relocate.me",
+        "url": "https://relocate.me/",
+        "tip": "Tech jobs with relocation, but old listings stay online for years and applying needs an account. Use it only to find companies, then apply on the company's own careers page. No feed: its pages are category lists or old listings, so it is covered by web search."
+      },
+      {
+        "name": "Arbeitnow",
+        "url": "https://www.arbeitnow.com/visa-sponsorship-jobs",
+        "feed": "https://www.arbeitnow.com/api/job-board-api?visa_sponsorship=true",
+        "tip": "Germany and Europe; read with its visa-sponsorship filter (free public API).",
+        "feed2": "https://www.arbeitnow.com/api/job-board-api?visa_sponsorship=true&page=2"
+      },
+      {
+        "name": "Berlin Startup Jobs",
+        "url": "https://berlinstartupjobs.com/",
+        "feed": "https://berlinstartupjobs.com/engineering/",
+        "tip": "Berlin startups, engineering category."
+      },
+      {
+        "name": "Landing.jobs",
+        "url": "https://landing.jobs/",
+        "tip": "Portugal and Europe; many offers include relocation. No feed: its pages are category lists or old listings, so it is covered by web search."
+      },
+      {
+        "name": "Welcome to the Jungle",
+        "url": "https://www.welcometothejungle.com/",
+        "tip": "France and Europe. Its search runs in the browser, so jobs are found through web search and then opened one by one. Few roles sponsor visas."
+      },
+      {
+        "name": "LinkedIn Jobs",
+        "url": "https://www.linkedin.com/jobs/",
+        "tip": "Public job lists by country, about 60 jobs each, then each job page opened. LinkedIn blocks fast reading, so the search reads a few lists per run. Apply on the company site when there is one, otherwise with LinkedIn Easy Apply.",
+        "feed": "https://{cc}.linkedin.com/jobs/{q}-jobs"
+      },
+      {
+        "name": "Indeed",
+        "url": "https://www.indeed.com/",
+        "tip": "Blocks automated reading. Indeed jobs are found through web search, then checked on the company's own careers page. Worth a manual look for Ireland, the UK, the Netherlands and Germany."
+      },
+      {
+        "name": "Make it in Germany",
+        "url": "https://www.make-it-in-germany.com/",
+        "tip": "German government portal for foreign workers (covered by web search)."
+      },
+      {
+        "name": "EURES",
+        "url": "https://eures.europa.eu/",
+        "tip": "EU job portal (covered by web search)."
+      }
+    ]
+  },
+  {
+    "group": "remote",
+    "sites": [
+      {
+        "name": "Remotive",
+        "url": "https://remotive.com/",
+        "feed": "https://remotive.com/api/remote-jobs?category=software-dev",
+        "tip": "Check each post's candidate location."
+      },
+      {
+        "name": "Remote OK",
+        "url": "https://remoteok.com/",
+        "feed": "https://remoteok.com/api",
+        "tip": "Check each post's location rules."
+      },
+      {
+        "name": "We Work Remotely",
+        "url": "https://weworkremotely.com/",
+        "feed": "https://weworkremotely.com/categories/remote-back-end-programming-jobs.rss",
+        "feed2": "https://weworkremotely.com/categories/remote-full-stack-programming-jobs.rss",
+        "tip": "Check each post's location rules."
+      },
+      {
+        "name": "Himalayas",
+        "url": "https://himalayas.app/",
+        "feed": "https://himalayas.app/jobs/api?limit=100",
+        "tip": "Filter by country: Tunisia."
+      },
+      {
+        "name": "Jobgether",
+        "url": "https://jobgether.com/remote-jobs/africa-software-engineer",
+        "tip": "Remote jobs open to Africa. No feed: its pages are category lists or old listings, so it is covered by web search."
+      },
+      {
+        "name": "Remote Rocketship",
+        "url": "https://www.remoterocketship.com/country/africa/jobs/software-engineer",
+        "feed": "https://www.remoterocketship.com/country/africa/jobs/software-engineer",
+        "tip": "Remote jobs open to Africa."
+      },
+      {
+        "name": "Wellfound",
+        "url": "https://wellfound.com/",
+        "feed": "https://wellfound.com/role/r/software-engineer",
+        "tip": "Startups; remote filter."
+      }
+    ]
+  },
+  {
+    "group": "gulf",
+    "sites": [
+      {
+        "name": "LinkedIn Gulf",
+        "url": "https://ae.linkedin.com/jobs/",
+        "feed": "https://{cc}.linkedin.com/jobs/{q}-jobs",
+        "tip": "UAE (ae), Saudi Arabia (sa) and Qatar (qa) job lists. The richest Gulf source: about 60 jobs per list."
+      },
+      {
+        "name": "Bayt UAE",
+        "url": "https://www.bayt.com/en/uae/",
+        "feed": "https://www.bayt.com/en/uae/jobs/{q}-developer-jobs/",
+        "tip": "United Arab Emirates; check visa and relocation in each post."
+      },
+      {
+        "name": "Bayt Saudi Arabia",
+        "url": "https://www.bayt.com/en/saudi-arabia/",
+        "feed": "https://www.bayt.com/en/saudi-arabia/jobs/{q}-developer-jobs/",
+        "tip": "Saudi Arabia; check visa and relocation in each post."
+      },
+      {
+        "name": "GulfTalent",
+        "url": "https://www.gulftalent.com/",
+        "feed": "https://www.gulftalent.com/jobs/search?keywords={q}",
+        "tip": "Gulf-wide professional jobs."
+      },
+      {
+        "name": "NaukriGulf",
+        "url": "https://www.naukrigulf.com/",
+        "tip": "Gulf-wide board (covered by web search)."
+      }
+    ]
+  },
+  {
+    "group": "world",
+    "sites": [
+      {
+        "name": "LinkedIn World",
+        "url": "https://www.linkedin.com/jobs/",
+        "feed": "https://{cc}.linkedin.com/jobs/{q}-jobs",
+        "tip": "Canada (ca), Australia (au), New Zealand (nz), Singapore (sg), Japan (jp), Malaysia (my), Hong Kong (hk), South Korea (kr) and the US (www) job lists. Only roles that state visa sponsorship or relocation are kept."
+      },
+      {
+        "name": "TokyoDev",
+        "url": "https://www.tokyodev.com/jobs",
+        "feed": "https://www.tokyodev.com/jobs",
+        "tip": "English-speaking developer jobs in Japan; filter for \"apply from abroad\" and no Japanese required."
+      },
+      {
+        "name": "Japan Dev",
+        "url": "https://japan-dev.com/jobs",
+        "feed": "https://japan-dev.com/jobs",
+        "tip": "Japan jobs with visa sponsorship and relocation; many need no Japanese."
+      },
+      {
+        "name": "Hacker News",
+        "url": "https://news.ycombinator.com/submitted?id=whoishiring",
+        "tip": "Monthly \"Who is hiring?\" thread: small product companies, often with VISA or RELOCATION tags. Read by tools/ats_scan.py hn and checked every 2 hours for new posts."
+      },
+      {
+        "name": "Seek",
+        "url": "https://www.seek.com.au/",
+        "tip": "Australia and New Zealand (covered by web search); look for \"visa sponsorship\" in the post."
+      },
+      {
+        "name": "Job Bank Canada",
+        "url": "https://www.jobbank.gc.ca/",
+        "tip": "Canadian government board (covered by web search); LMIA-approved posts can sponsor a work permit."
+      }
+    ]
+  },
+  {
+    "group": "tunisia",
+    "sites": [
+      {
+        "name": "Tanitjobs",
+        "url": "https://www.tanitjobs.com/",
+        "feed": "https://www.tanitjobs.com/jobs/?keywords={q}",
+        "tip": "Biggest Tunisian board; Informatique category."
+      },
+      {
+        "name": "TunisieTravail",
+        "url": "https://www.tunisietravail.net/",
+        "feed": "https://www.tunisietravail.net/feed/",
+        "tip": "Informatique category."
+      },
+      {
+        "name": "Bayt",
+        "url": "https://www.bayt.com/en/tunisia/",
+        "feed": "https://www.bayt.com/en/tunisia/jobs/{q}-developer-jobs/",
+        "tip": "Tunisia and the Gulf."
+      },
+      {
+        "name": "Keejob",
+        "url": "https://www.keejob.com/",
+        "feed": "https://www.keejob.com/offres-emploi/?keywords={q}",
+        "tip": "Informatique category (page partly loads by script; also covered by web search)."
+      },
+      {
+        "name": "Optioncarriere",
+        "url": "https://www.optioncarriere.tn/",
+        "tip": "Gathers offers from many sites (covered by web search)."
+      },
+      {
+        "name": "Emploi.nat",
+        "url": "https://www.emploi.nat.tn/",
+        "tip": "Government portal, ANETI (covered by web search)."
+      }
+    ]
+  }
+]

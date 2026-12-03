@@ -1,0 +1,78 @@
+# Reads the two sources that refuse the search routine's cloud machine (LinkedIn through JobSpy, and the Workable
+# job boards) from GitHub's machines instead, before the 08:00 Tunis searches, for EVERY user of the board, and saves
+# each user's output in their own database. Each routine reads it with `tools/db.py prefetch` (SEARCH.md steps 3, 4).
+# Runs only in NcibiOussama/jobsearch-agent (forks have no PREFETCH_KEY). Secret: PREFETCH_KEY (the board's).
+# Optional: repository variable BOARD_API (default https://jobfoussama.vercel.app/api/robot) and secret VERCEL_BYPASS
+# (only to test against a protected Preview deployment).
+name: Prefetch LinkedIn and Workable
+
+on:
+  schedule:
+    - cron: "7 5 * * *"   # 06:07 Tunis, off the busy :00 slot; done well before the 08:00 searches
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prefetch
+  cancel-in-progress: false
+
+env:
+  ROBOT_KEY: ${{ secrets.PREFETCH_KEY }}
+  BOARD_API: ${{ vars.BOARD_API || 'https://jobfoussama.vercel.app/api/robot' }}
+  VERCEL_BYPASS: ${{ secrets.VERCEL_BYPASS }}   # only to test against a protected Preview board
+
+jobs:
+  users:
+    if: github.repository == 'NcibiOussama/jobsearch-agent'
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.u.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: u
+        name: Users of the board
+        run: echo "ids=$(python3 tools/db.py users | python3 -c 'import json,sys;print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+
+  prefetch:
+    needs: users
+    if: needs.users.outputs.ids != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 3   # one machine (one IP) per user: LinkedIn refuses fewer searches
+      matrix:
+        user: ${{ fromJson(needs.users.outputs.ids) }}
+    env:
+      ROBOT_USER: ${{ matrix.user }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install JobSpy
+        run: pip install -q python-jobspy
+
+      - name: The user's settings, profile keywords, board and seen links
+        run: python3 tools/db.py inputs
+
+      - name: Workable boards
+        run: |
+          python3 tools/ats_scan.py scan --ats=workable > workable.txt 2>&1 || true
+          head -c 600 workable.txt
+          python3 tools/db.py prefetch-push workable workable.txt
+
+      - name: LinkedIn, Indeed and Bayt (JobSpy)
+        run: |
+          # LinkedIn lets ~13 searches through, then refuses for a while: two long retry passes (time is free here).
+          # JOBSPY_RESULTS=50: Europe and Tunisia read 50 roles per search instead of 25.
+          JOBSPY_RESULTS=50 JOBSPY_RETRY_WAITS=600,1200 python3 tools/jobspy_search.py auto > jobspy.txt 2>&1 || true
+          grep -E "^(Regions|WARNING|LinkedIn rate)" jobspy.txt || true
+          python3 tools/db.py prefetch-push jobspy jobspy.txt

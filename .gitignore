@@ -1,0 +1,6 @@
+# Working files of a run: everything a run produces lives in the board, never in git.
+tools/*.json
+tools/profile/
+cv/
+__pycache__/
+*.txt.tmp

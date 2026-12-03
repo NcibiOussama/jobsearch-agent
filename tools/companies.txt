@@ -1,0 +1,161 @@
+# Product companies whose own job boards tools/ats_scan.py reads.
+# One per line: <board slug>@<ats> (greenhouse, lever, ashby, smartrecruiters, workable, recruitee, personio, teamtailor, bamboohr, breezy, join, getro).
+# Add a company when you find a good one; remove recruiters and agencies.
+
+# Gulf
+ziina@ashby
+salla@workable
+foodics@workable
+lucidya@workable
+tamara@greenhouse
+careem@greenhouse
+deliveryhero@smartrecruiters     # talabat, Dubai
+leantech@ashby
+unifonic@recruitee
+tamatem@workable
+
+# Europe: PHP / Laravel / Symfony shops
+hostinger@ashby
+helloprint@recruitee
+ticketswap@recruitee
+holded@recruitee
+bunq@recruitee
+manychat@ashby
+cloudbeds@greenhouse
+awin@greenhouse
+trustedshops@recruitee
+ionos@greenhouse
+docplanner@ashby
+trivago@greenhouse
+blablacar@lever
+bynder@ashby
+catawiki@greenhouse
+
+# Europe: Node / TypeScript / Python product companies
+mollie@ashby
+n8n@ashby
+backmarket@ashby
+alan@ashby
+qonto@ashby
+pennylane@ashby
+kpler@lever
+doctolib@ashby
+getyourguide@ashby
+wolt@greenhouse
+deliveroo@greenhouse
+monzo@greenhouse
+wise@greenhouse
+sumup@greenhouse
+n26@greenhouse
+raisin@greenhouse
+hellofresh@greenhouse
+contentful@greenhouse
+celonis@greenhouse
+scout24@greenhouse
+bitpanda@greenhouse
+cabify@greenhouse
+wallapop@greenhouse
+trustpilot@greenhouse
+intercom@greenhouse
+typeform@greenhouse
+mirakl@greenhouse
+algolia@greenhouse
+oura@greenhouse
+veriff@greenhouse
+grover@greenhouse
+swordhealth@greenhouse
+feedzai@greenhouse
+toogoodtogo@ashby
+pleo@ashby
+lunar@ashby
+upvest@ashby
+moss@ashby
+forto@ashby
+choco@ashby
+babbel@ashby
+bitvavo@ashby
+enpal@ashby
+pliant@ashby
+glia@ashby
+miro@ashby
+sentry@ashby
+ledger@ashby
+paddle@ashby
+truelayer@ashby
+cleo@greenhouse
+tide@greenhouse
+dataiku@greenhouse
+agicap@lever
+malt@lever
+swile@lever
+contentsquare@lever
+jobandtalent@lever
+lodgify@lever
+trendyol@lever
+coolblue@smartrecruiters
+auto1@smartrecruiters
+wise@smartrecruiters
+effectory@recruitee
+ohpen@personio
+bolcom@greenhouse
+adyen@greenhouse                 # Amsterdam, recognised IND sponsor
+spotify@lever
+bird@greenhouse
+commercetools@greenhouse
+staffbase@greenhouse
+zopa@lever
+multiverse@ashby
+motorway@ashby
+marshmallow@ashby
+ottonova@personio
+
+# World: product companies that sponsor work visas (Japan, Australia, NZ, Canada, Singapore)
+mercari@workable                 # Tokyo, English-speaking, visa support
+smartnews@workable               # Tokyo
+paypay@greenhouse                # Tokyo, visa support
+canva@smartrecruiters            # Sydney
+airwallex@ashby                  # Melbourne, Singapore
+cultureamp@greenhouse            # Melbourne
+xero@ashby                       # Wellington, Melbourne
+wealthsimple@ashby               # Toronto
+
+# Remote-first (check that Tunisia / Africa / EMEA / worldwide is allowed)
+canonical@greenhouse
+gitlab@greenhouse
+supabase@ashby
+posthog@ashby
+linear@ashby
+airbyte@ashby
+clickup@ashby
+oyster@ashby
+zapier@ashby
+1password@ashby
+bitwarden@greenhouse
+mattermost@greenhouse
+wikimedia@greenhouse
+proton@greenhouse
+elastic@greenhouse
+vercel@greenhouse
+netlify@greenhouse
+laravel@workable
+awesomemotive@workable
+kit@ashby
+buffer@ashby
+ghost@ashby
+tether@recruitee                 # Tether (USDT), 100% remote worldwide
+krakentech@ashby               # Kraken Technologies (Octopus), Python/Django; London, Tokyo
+spruce@ashby                   # Spruce, heat-pump installer platform, London (TypeScript/Node)
+affirm@greenhouse              # Affirm, remote UK/ES/PL/CA backend roles
+
+# Investor portfolio job boards (Getro): funded product companies only; each job links to the company's own page.
+# Gulf
+jobs.mevp.com@getro            # MEVP (Middle East Venture Partners)
+jobs.hub71.com@getro           # Hub71 (Abu Dhabi)
+# Europe
+jobs.pointnine.com@getro       # Point Nine
+careers.creandum.com@getro     # Creandum
+constructor@ashby                # Constructor.io (remote EMEA, search/e-commerce)
+teton@ashby
+clickhouse@ashby                 # ClickHouse (europe, world)
+questel@bamboohr                 # Questel (tunisia, europe; IP software, Tunis R&D)
+refractal@ashby                  # Refractal (europe; AI security, London, visa support)
