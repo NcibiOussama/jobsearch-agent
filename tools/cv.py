@@ -15,6 +15,7 @@ import io
 import os
 import pathlib
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,7 @@ import tarfile
 import tempfile
 import urllib.request
 import zipfile
+import zlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -62,7 +64,7 @@ def compile_tex(tex: str):
     """Returns (pdf bytes, None) or (None, the end of the LaTeX log)."""
     with tempfile.TemporaryDirectory() as d:
         work = pathlib.Path(d)
-        (work / "cv.tex").write_text(tex, encoding="utf-8")
+        (work / "cv.tex").write_text(portable(tex), encoding="utf-8")
         for photo in PROFILE.glob("photo.*"):
             shutil.copy(photo, work / photo.name)
         runs = []
@@ -87,8 +89,27 @@ def compile_tex(tex: str):
         return None, log
 
 
-def pages(pdf: bytes):
-    return pdf.count(b"/Type /Page") - pdf.count(b"/Type /Pages") or pdf.count(b"/Type/Page") - pdf.count(b"/Type/Pages")
+GLYPH_LINES = re.compile(r"^[ \t]*\\input\{glyphtounicode\}[^\n]*\n[ \t]*\\pdfgentounicode\s*=\s*1[^\n]*$", re.M)
+
+
+def portable(tex: str) -> str:
+    """tectonic is XeTeX, where the pdfTeX-only text-extraction lines fail. Guard them, so a CV written from an older
+    template still compiles with both engines."""
+    if r"\ifdefined\pdfgentounicode" in tex:
+        return tex
+    guarded = "\\ifdefined\\pdfgentounicode\n  \\input{glyphtounicode}\n  \\pdfgentounicode=1\n\\fi"
+    return GLYPH_LINES.sub(lambda m: guarded, tex.replace("\r\n", "\n"))
+
+
+def pages(pdf: bytes) -> int:
+    """Pages in a PDF. Engines often compress the page objects into object streams, so read the streams too."""
+    data = [pdf]
+    for m in re.finditer(rb"stream\r?\n(.*?)endstream", pdf, re.S):
+        try:
+            data.append(zlib.decompressobj().decompress(m.group(1)))
+        except zlib.error:
+            pass
+    return len(re.findall(rb"/Type\s*/Page(?![A-Za-z])", b"\n".join(data)))
 
 
 def build(offer_id):
@@ -114,7 +135,12 @@ def check():
         sys.exit("No base CV in tools/profile/: run db.py pull (or db.py profile) first.")
     for b in bases:
         pdf, err = compile_tex(b.read_text(encoding="utf-8"))
-        print(f"{b.name}: " + (f"OK ({pages(pdf)} page)" if pdf else f"LATEX ERROR\n{err}"))
+        if not pdf:
+            print(f"{b.name}: LATEX ERROR\n{err}")
+            continue
+        n = pages(pdf)
+        warn = "  WARNING: more than one page, shorten it" if n > 1 else ""
+        print(f"{b.name}: OK ({n} page{'s' if n != 1 else ''}){warn}")
 
 
 if __name__ == "__main__":

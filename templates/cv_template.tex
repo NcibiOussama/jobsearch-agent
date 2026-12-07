@@ -1,6 +1,6 @@
 %==============================================================
 %  Resume template (jobsearch-agent): copy it, fill every <<...>>, keep one page
-%  Compile with pdfLaTeX (VS Code: LaTeX Workshop -> pdfLaTeX x2)
+%  Compiles with tectonic (XeTeX) or pdfLaTeX
 %
 %  ATS rules applied:
 %   - single column, linear reading order
@@ -27,8 +27,10 @@
 \usepackage[a4paper,top=1.0cm,bottom=1.0cm,left=1.4cm,right=1.4cm]{geometry}
 
 %------------------- text extraction (ATS) -------------------
-\input{glyphtounicode}
-\pdfgentounicode=1
+\ifdefined\pdfgentounicode  % pdfLaTeX only: tectonic is XeTeX and extracts text without it
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
 \hyphenpenalty=10000
 \exhyphenpenalty=10000
 \tolerance=2000
