@@ -108,7 +108,7 @@ at the start of every run; they are the only facts you may use about the candida
   says how to lead a CV for each kind of posting.
 - `tools/profile/APPLY.md`: answers for application forms.
 - `tools/profile/WANTS.md`: the roles, stacks, places and exclusions they chose (section 4).
-- `tools/profile/cv_en.tex` and/or `cv_fr.tex`: the base CVs.
+- `tools/profile/cv_en.tex`, `cv_fr.tex` and/or `cv_es.tex`: the base CVs, one per language.
 Never describe their experience as longer than SUMMARY.md says, never claim a skill SKILLS.md does not list, and
 never suggest they claim one. If `pull` says PROFILE INCOMPLETE, end the run with that line only.
 
@@ -331,8 +331,23 @@ company's own page for "applyUrl". Never tell them to create a Relocate.me accou
    JobsPipe, Hacker News, sites) has been judged, run `db.py save --seen` once (seen links are kept back until then,
    so roles not yet judged come back if the run is cut off). If a save fails after its retries, carry on and save again after the next
    source.
-10. Tailored CVs: for every new offer, copy `tools/profile/cv_en.tex` (English posting) or `tools/profile/cv_fr.tex`
-   (French posting; use the English one when there is no French CV) to `cv/tailored/cv_<id>.tex` and tailor it
+10. Tailored CVs: the CV is in the posting's language. For every new offer, copy the base CV in that language
+   (`tools/profile/cv_en.tex` English, `cv_fr.tex` French, `cv_es.tex` Spanish) to `cv/tailored/cv_<id>.tex`, set
+   the offer's `"cvLang"` (`"en"`, `"fr"` or `"es"`), and tailor it.
+   - A French or Spanish posting and no base CV in that language: first write it, once. Translate the English base CV
+     (or the French one) line by line: the same preamble, macros, sections, entries, dates and facts, only the words
+     translated, in the profession's usual terms in that language (in Spanish: "Experiencia profesional",
+     "Formación", "Idiomas", "Habilidades"...). Save it as `tools/profile/cv_<lang>.tex`, run `python3
+     tools/cv.py check` until it says OK (1 page), then save it to the profile so later runs reuse it and the
+     candidate can correct it on the Profile page: write `{"cv": {"<lang>": "<its LaTeX>"}}` to
+     `tools/profile/cv_lang.json` (with json.dump) and run `ROBOT_KEY=... python3 tools/db.py profile-push
+     tools/profile/cv_lang.json`. The other base CVs stay as they are.
+   - Any other language: the English base CV.
+   - Offers already on the board in New or To apply whose `"cvLang"` is missing or is not their posting's language
+     (read the posting's language from its role, note and pitch; WebFetch the posting if unsure): rebuild their
+     tailored CV the same way and set `"cvLang"`, at most 5 per run, by editing those entries in
+     `tools/offers.json`.
+   Tailor it
    strictly by `tools/profile/SKILLS.md`: its section on structure says what may change (Profile, subtitle, skills
    lines, bullet order and wording, technologies lines) and what never changes (sections, entries, job titles,
    companies, dates, the title line, name, photo, contact lines, preamble and macros, education, languages, one
@@ -364,7 +379,7 @@ company's own page for "applyUrl". Never tell them to create a Relocate.me accou
      and closing first), by editing those entries in `tools/offers.json`.
 11. Check: `python3 -c "import json;print(len(json.load(open('tools/offers.json'))))"` and `python3 -c "import
    json;r=json.load(open('tools/run.json'));print(len(r['sites']))"` must work; every new .tex must have balanced
-   braces; `diff tools/profile/cv_en.tex cv/tailored/cv_<id>.tex` must show changes only in the Profile, Skills, bullet
+   braces; `diff tools/profile/cv_<lang>.tex cv/tailored/cv_<id>.tex` (the base CV it was copied from) must show changes only in the Profile, Skills, bullet
    and Stack lines; grep every new .tex for the "Never claim" terms of `tools/profile/SKILLS.md` and fix any hit.
 12. Never commit or push anything: this repository is code only, and everything a run produces lives in the board.
    Then `ROBOT_KEY=... python3 tools/db.py push` (a last save with the seen links, then the run log is

@@ -58,7 +58,9 @@ One JSON object with these keys (all strings are Markdown unless said otherwise)
   `## Availability and pay` (notice period: `TO CONFIRM` unless the CV says; salary: "the upper half of the range
   the posting states, else Fill in yourself"), `## Other common questions` (equal-opportunity questions: decline to
   self-identify; background check: yes).
-- `"cv"`: `{"en": "<LaTeX>"}`, and `"fr"` too when their CV is in French or they want French-speaking roles. Copy
+- `"cv"`: `{"en": "<LaTeX>"}`, plus `"fr"` when their CV is in French or they want roles in a French-speaking
+  country, and `"es"` when their CV is in Spanish or they want roles in Spain or Latin America (each tailored CV is
+  written in the posting's language, from the base CV in that language). Copy
   `templates/cv_template.tex` (outside tech: rename the "Technical Skills" section "Skills", and rename or drop
   "Projects" to fit their CV, e.g. "Certifications"), keep its preamble and macros, and fill every `<<...>>` with facts from their CV only
   (the same jobs, dates and projects; you may tighten the wording). No photo given: remove the photo minipage as the
@@ -83,7 +85,7 @@ One JSON object with these keys (all strings are Markdown unless said otherwise)
 
 ## 3. Check, save, report
 
-1. Write the CV(s) to `tools/profile/cv_en.tex` (and `cv_fr.tex`) and run `python3 tools/cv.py check`: every base CV
+1. Write the CV(s) to `tools/profile/cv_en.tex` (and `cv_fr.tex`, `cv_es.tex`) and run `python3 tools/cv.py check`: every base CV
    must say OK (1 page). Fix and repeat until it does.
 2. `ROBOT_KEY=... python3 tools/db.py profile-push tools/profile/new_profile.json`: it must print `'gaps': []`.
 3. `ROBOT_KEY=... python3 tools/db.py setup-done`: it must print SETUP DONE (the board then opens the next
